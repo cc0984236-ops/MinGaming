@@ -1,0 +1,93 @@
+--// CONFIG
+local KEY = "Rkenbloxfruitroblox"
+local GET_KEY_LINK = "https://link4m.com/PqVJZQ"
+local DISCORD_LINK = "https://discord.gg/YqcWXKqwR"
+
+--// GUI
+local gui = Instance.new("ScreenGui", game.CoreGui)
+gui.ResetOnSpawn = false
+
+local main = Instance.new("Frame", gui)
+main.Size = UDim2.new(0, 420, 0, 300)
+main.Position = UDim2.new(0.5, -210, 0.5, -150)
+main.BackgroundColor3 = Color3.fromRGB(25,25,25)
+Instance.new("UICorner", main).CornerRadius = UDim.new(0, 12)
+
+-- Title
+local title = Instance.new("TextLabel", main)
+title.Size = UDim2.new(1, 0, 0, 45)
+title.BackgroundTransparency = 1
+title.Text = "🔑 KEY SYSTEM | Rken Hub"
+title.TextColor3 = Color3.fromRGB(255,255,255)
+title.TextSize = 20
+
+-- Key box
+local keyBox = Instance.new("TextBox", main)
+keyBox.Size = UDim2.new(0.85,0,0,45)
+keyBox.Position = UDim2.new(0.075,0,0.25,0)
+keyBox.PlaceholderText = "Enter Key..."
+keyBox.Text = ""
+keyBox.TextSize = 17 -- ⭐ chữ nhỏ đúng kiểu ảnh
+keyBox.BackgroundColor3 = Color3.fromRGB(40,40,40)
+keyBox.TextColor3 = Color3.fromRGB(255,255,255)
+Instance.new("UICorner", keyBox).CornerRadius = UDim.new(0,8)
+
+-- Unlock button
+local unlock = Instance.new("TextButton", main)
+unlock.Size = UDim2.new(0.85,0,0,50)
+unlock.Position = UDim2.new(0.075,0,0.48,0)
+unlock.Text = "UNLOCK"
+unlock.TextColor3 = Color3.fromRGB(255,255,255)
+unlock.TextSize = 20
+unlock.BackgroundColor3 = Color3.fromRGB(0,120,255)
+Instance.new("UICorner", unlock).CornerRadius = UDim.new(0,8)
+
+-- Get Key
+local getKey = Instance.new("TextButton", main)
+getKey.Size = UDim2.new(0.40,0,0,40)
+getKey.Position = UDim2.new(0.075,0,0.73,0)
+getKey.Text = "Get Key"
+getKey.TextColor3 = Color3.fromRGB(255,255,255)
+getKey.TextSize = 17
+getKey.BackgroundColor3 = Color3.fromRGB(55,55,55)
+Instance.new("UICorner", getKey).CornerRadius = UDim.new(0,8)
+
+-- Join Discord
+local join = Instance.new("TextButton", main)
+join.Size = UDim2.new(0.40,0,0,40)
+join.Position = UDim2.new(0.525,0,0.73,0)
+join.Text = "Join Discord"
+join.TextColor3 = Color3.fromRGB(255,255,255)
+join.TextSize = 17
+join.BackgroundColor3 = Color3.fromRGB(55,55,55)
+Instance.new("UICorner", join).CornerRadius = UDim.new(0,8)
+
+-- Copy function
+local function copy(x)
+    setclipboard(x)
+end
+
+getKey.MouseButton1Click:Connect(function()
+    copy(GET_KEY_LINK)
+end)
+
+join.MouseButton1Click:Connect(function()
+    copy(DISCORD_LINK)
+end)
+
+unlock.MouseButton1Click:Connect(function()
+    if keyBox.Text == KEY then
+        main.Visible = false
+
+        game.StarterGui:SetCore("ChatMakeSystemMessage", {
+            Text = "Rken: Cảm Ơn Bạn Đã Nhập Key Đúng!",
+            Color = Color3.fromRGB(0,255,0)
+        })
+
+        -- RUN MAIN SCRIPT
+        loadstring(game:HttpGet("https://github.com/LuaCrack/Min/raw/refs/heads/main/MinVnV5"))()
+    else
+        keyBox.Text = ""
+        keyBox.PlaceholderText = "Key Wrong!"
+    end
+end)
